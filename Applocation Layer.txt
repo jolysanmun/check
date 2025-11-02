@@ -1,0 +1,179 @@
+A protocol is a set of rules and standards that define how data is transmitted and received over a network.
+
+In simple terms, a protocol acts like a language that computers use to communicate with each other.
+
+Example:
+
+When two computers share information, they must agree on:
+
+How to start and end communication
+
+How to format the data
+
+How to handle errors
+
+These rules are defined by the protocol.
+
+Common Network Protocols:
+
+HTTP (HyperText Transfer Protocol): Used for web browsing.
+
+FTP (File Transfer Protocol): Used to transfer files.
+
+SMTP (Simple Mail Transfer Protocol): Used for sending emails.
+
+TCP/IP (Transmission Control Protocol / Internet Protocol): The foundation of the Internet.
+
+✅ PUSH Protocol:
+In a push protocol, the client opens a connection to the server and keeps it always active. Whenever new data or an event occurs, the server automatically sends (pushes) it to the client through that same open connection — the client doesn’t need to ask again.
+👉 Example: SMTP (used in sending emails).
+
+Key idea: The server pushes data to the client.
+Advantage: Real-time updates.
+Disadvantage: Requires a constant connection.
+
+✅ PULL Protocol:
+In a pull protocol, the client connects to the server only when needed, asks (pulls) for new data, receives it, and then disconnects. This process is repeated at regular intervals to stay updated.
+👉 Example: HTTP (used in web browsing).
+
+Key idea: The client pulls data from the server.
+Advantage: Less resource usage when idle.
+Disadvantage: Data updates are delayed between requests.
+
+HTTP (Hypertext Transfer Protocol):
+
+HTTP is an application layer protocol used across the World Wide Web (WWW) for transferring data between a client (like a web browser) and a web server.
+It is one of the most commonly used protocols on the Internet.
+
+How HTTP Works:
+
+HTTP follows a request/response model.
+
+The client sends a request message to the server.
+
+The server then sends back a response message according to the request type.
+These messages follow specific formats defined by the HTTP protocol.
+
+Common HTTP Request Methods:
+1. GET:
+
+Used by the client to request data from the server.
+
+For example, when you open a webpage, the browser sends a GET request.
+
+The server responds with a status line (e.g., HTTP/1.1 200 OK) and the requested content (like a web page or file).
+
+If something goes wrong, the server may return an error message instead.
+
+2. POST:
+
+Used to send data to the server.
+
+Commonly used when submitting forms on a website.
+
+The data entered by the user is included in the body of the POST message sent to the server.
+
+3. PUT:
+
+Used to upload or update resources on the server.
+
+For example, uploading a new file or replacing existing content on a website.
+
+HTTP and TCP Relationship:
+
+The transfer protocol used across the World Wide Web (WWW) is HTTP (Hypertext Transfer Protocol).
+
+HTTP uses TCP (Transmission Control Protocol) as its transport layer protocol.
+TCP provides a reliable data transfer service to HTTP by using port number 80.
+
+This means:
+
+Every HTTP request sent by the client safely reaches the server without errors or data loss.
+
+Every HTTP response from the server also reaches the client correctly and completely.
+
+Since TCP ensures reliability, HTTP does not need to handle problems like lost or disordered data.
+TCP and the lower layers of the protocol stack are responsible for managing these network issues and ensuring data integrity.
+
+
+Domain Name Service (DNS):
+Introduction:
+
+DNS (Domain Name Service) is one of the core functions of the Internet.
+It translates hostnames (like www.google.com
+) into their corresponding IP addresses (like 142.250.190.78).
+
+This process allows users to access websites using easy-to-remember names instead of complex numbers.
+DNS defines an automated service that maps resource names to network addresses.
+
+DNS Structure:
+
+DNS uses a large number of name servers, which are:
+
+Distributed around the world
+
+Organized hierarchically
+
+No single name server has all the mappings. Instead, the information is shared across many servers.
+
+Types of Name Servers:
+1. Root Name Servers:
+
+Contain information about the root and top-level domains (TLDs) such as .com, .org, .edu.
+
+When a local name server cannot find a hostname, it queries a root server to locate the next level of information.
+
+2. Local Name Server:
+
+Every ISP (Internet Service Provider), university, or organization has a local name server, also called a default name server.
+
+When a user’s computer sends a DNS query, it goes first to this local server.
+
+The local server may already have the address (cached), or it may need to ask other servers (like root or authoritative servers).
+
+3. Authoritative Name Server:
+
+Stores the official (authoritative) mapping between hostnames and IP addresses.
+
+Every host (or domain) is registered with an authoritative name server.
+
+Often, a name server can act as both local and authoritative.
+
+Example of Domain Name Structure:
+
+Example: cs.purdue.edu
+
+It has three parts (called labels):
+
+cs → local domain (Computer Science Department)
+
+purdue → second-level domain (Purdue University)
+
+edu → top-level domain (educational institutions)
+
+So,
+
+Lowest-level domain: cs.purdue.edu
+
+Second-level domain: purdue.edu
+
+Top-level domain: edu
+
+Domain names are written from the most specific (local) to the most general (top-level) — left to right.
+
+Types of DNS Queries:
+1. Recursive Query:
+
+The DNS server that receives the request fetches the final answer for the client.
+
+If needed, it contacts other DNS servers on behalf of the client.
+
+Finally, it returns the complete answer to the requester.
+
+2. Iterative (Non-Recursive) Query:
+
+The DNS server does not fetch the full answer.
+
+Instead, it refers the client to another DNS server that might have the information.
+
+The client then continues the process until it gets the answer.
